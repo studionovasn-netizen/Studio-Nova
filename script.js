@@ -176,5 +176,11 @@
     });
   });
 
+  /* No save menu or dragging on the logo and artwork */
+  ['contextmenu', 'dragstart', 'selectstart'].forEach(type => document.addEventListener(type, e => {
+    const el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+    if (el && el.closest('.logo-wrap, .gallery, #lightbox, .hero-art, .fab, .socials')) e.preventDefault();
+  }));
+
   $('#year').textContent = new Date().getFullYear();
 })();
