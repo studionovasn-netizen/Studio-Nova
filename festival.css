@@ -1,0 +1,34 @@
+/* Festival layer. Every rule applies only while festival.js has set data-festival. */
+[data-festival] .hero{position:relative}
+[data-festival] .hero-grid{position:relative;z-index:1}
+.fest-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fest-garland{position:relative;height:30px;pointer-events:none;background-repeat:repeat-x}
+.fest-banner{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem;width:calc(100% - 40px);max-width:860px;margin:1rem auto 0;padding:.75rem 1.25rem;border:1px solid rgba(255,210,90,.55);border-radius:18px;background:rgba(255,255,255,.08);color:#fff;text-align:center}
+.fest-banner svg{width:44px;height:44px;flex:none}
+.fest-banner p{margin:0;font:800 1.15rem/1.4 var(--display)}
+.fest-banner a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1.1rem;border-radius:8px;background:#FFD25A;color:#071735;font-weight:700;font-size:.95rem;text-decoration:none}
+[data-festival] .hero-grid{padding-top:2.5rem}
+
+/* Christmas: pine green, string lights, snow */
+[data-festival="christmas"] .hero{background:radial-gradient(90% 90% at 80% 40%,#14533F,#08251F 72%)}
+[data-festival="christmas"] .fest-garland{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 3Q30 15 60 3T120 3' fill='none' stroke='%23c9d3c9' stroke-opacity='.5'/%3E%3Cellipse cx='15' cy='15' rx='4.5' ry='6.5' fill='%23ff5a5f'/%3E%3Cellipse cx='45' cy='15' rx='4.5' ry='6.5' fill='%23ffd25a'/%3E%3Cellipse cx='75' cy='15' rx='4.5' ry='6.5' fill='%233fbf7f'/%3E%3Cellipse cx='105' cy='15' rx='4.5' ry='6.5' fill='%2367b7ff'/%3E%3C/svg%3E");animation:fest-glow 1.8s ease-in-out infinite alternate}
+[data-festival="christmas"] .fest-layer i{position:absolute;left:var(--x);top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.75;animation:fest-snow var(--t) linear var(--d) infinite}
+@keyframes fest-snow{to{transform:translate(var(--dx),1100px)}}
+@keyframes fest-glow{from{filter:brightness(.75)}to{filter:brightness(1.25) drop-shadow(0 0 4px rgba(255,210,90,.6))}}
+
+/* New Year: gold lights and fireworks */
+[data-festival="newyear"] .fest-garland{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30'%3E%3Cpath d='M0 2h48' stroke='%23ffd25a' stroke-opacity='.5'/%3E%3Cpath d='M12 2v12M36 2v6' stroke='%23ffd25a' stroke-opacity='.5'/%3E%3Ccircle cx='12' cy='18' r='4' fill='%23ffd25a'/%3E%3Ccircle cx='36' cy='11' r='3' fill='%23f47b16'/%3E%3C/svg%3E")}
+[data-festival="newyear"] .fest-layer i{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;color:#FFD25A;opacity:0;box-shadow:0 -46px,33px -33px #F47B16,46px 0,33px 33px #F47B16,0 46px,-33px 33px #F47B16,-46px 0,-33px -33px #F47B16;animation:fest-burst 3.2s ease-out var(--d) infinite}
+[data-festival="newyear"] .fest-layer i:nth-child(even){color:#FF86AC}
+@keyframes fest-burst{0%{opacity:0;transform:scale(.1)}12%{opacity:1}55%,100%{opacity:0;transform:scale(1.25)}}
+
+/* Thai Pongal: warm earth tones, mango leaf thoranam, kolam dots */
+[data-festival="pongal"] .hero{background:radial-gradient(90% 90% at 80% 40%,#8A3D12,#3A1606 72%)}
+[data-festival="pongal"] .fest-garland{height:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M0 4h44' stroke='%23e8c27a' stroke-width='2'/%3E%3Cpath d='M11 5C19 16 17 28 11 40 5 28 3 16 11 5z' fill='%235fa33a'/%3E%3Cpath d='M11 8v28' stroke='%233d7a22'/%3E%3Ccircle cx='33' cy='11' r='7' fill='%23ffb21e'/%3E%3Ccircle cx='33' cy='11' r='3' fill='%23f47b16'/%3E%3C/svg%3E")}
+[data-festival="pongal"] .fest-layer{background:radial-gradient(circle,rgba(255,255,255,.22) 2px,transparent 3px) 0 0/44px 44px;-webkit-mask:linear-gradient(transparent 45%,#000);mask:linear-gradient(transparent 45%,#000)}
+
+@media (prefers-reduced-motion:reduce){
+  .fest-garland,.fest-layer i{animation:none!important}
+  [data-festival="newyear"] .fest-layer i{opacity:.5;transform:scale(.7)}
+  [data-festival="christmas"] .fest-layer i{top:var(--y)}
+}
